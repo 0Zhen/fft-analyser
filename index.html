@@ -2,23 +2,28 @@
 <html lang="zh-TW" data-theme="light">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
 <!-- ═══ SEO ═══════════════════════════════════════════════════════════════ -->
-<title>FFT 頻譜分析工具 | Harmonic Analysis & THD Calculator</title>
+<title>Free Online FFT Analyser | Harmonic Analysis & THD Calculator | FFT 頻譜分析工具</title>
 <meta name="description"
-  content="免費線上 FFT 頻譜分析工具。上傳示波器 CSV 或貼上數據，自動計算諧波振幅、THD，支援 Flat-top / Hann / Hamming 窗函數。Free online FFT spectrum analyser with harmonic extraction and THD calculation.">
+  content="Free online FFT analyser — no install needed. Upload oscilloscope CSV or paste data to measure harmonic amplitudes and THD. Supports Flat-top, Hann, Hamming, Rectangular window functions. Used for motor back-EMF analysis, signal quality testing, and audio harmonic distortion measurement.">
 <meta name="keywords"
-  content="FFT,頻譜分析,諧波分析,THD,窗函數,Flat-top,Hann,Hamming,示波器,frequency spectrum,harmonic distortion,signal analysis">
+  content="FFT analyser,FFT calculator,spectrum analyser,harmonic analysis,THD calculator,total harmonic distortion,window function,Flat-top window,Hann window,Hamming window,oscilloscope CSV,signal analysis,frequency spectrum,spectral leakage,FFT tool,online FFT,free FFT,motor back EMF analysis,FFT頻譜分析,諧波分析,總諧波失真,窗函數,示波器">
 <meta name="author" content="FFT Spectrum Analyser">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="2xkq-0_CVzzZipr93exNmzvhRA7WxKZrWkYaChxWxpc">
 <link rel="canonical" href="https://0zhen.github.io/fft-analyser/">
+<link rel="alternate" hreflang="zh-TW" href="https://0zhen.github.io/fft-analyser/">
+<link rel="alternate" hreflang="en" href="https://0zhen.github.io/fft-analyser/">
+<link rel="alternate" hreflang="x-default" href="https://0zhen.github.io/fft-analyser/">
 
 <!-- Open Graph (Facebook / LINE 分享預覽) -->
 <meta property="og:type"        content="website">
-<meta property="og:title"       content="FFT 頻譜分析工具 | Harmonic Analysis & THD">
-<meta property="og:description" content="免費線上 FFT 頻譜分析。諧波振幅、THD 計算，支援多種窗函數。">
+<meta property="og:title"       content="FFT Spectrum Analyser | Harmonic Analysis & THD Calculator">
+<meta property="og:description" content="Free online FFT spectrum analyser. Calculate harmonic amplitudes and THD with Flat-top, Hann, Hamming window functions.">
 <meta property="og:url"         content="https://0zhen.github.io/fft-analyser/">
 <meta property="og:image"       content="https://0zhen.github.io/fft-analyser/og-image.png">
 <meta property="og:locale"      content="zh_TW">
@@ -26,7 +31,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:title"       content="FFT 頻譜分析工具">
+<meta name="twitter:title"       content="Free Online FFT Analyser | Harmonic & THD">
 <meta name="twitter:description" content="免費線上 FFT 頻譜分析。諧波振幅、THD 計算，支援多種窗函數。">
 <meta name="twitter:image"       content="https://0zhen.github.io/fft-analyser/og-image.png">
 
@@ -36,9 +41,10 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "FFT 頻譜分析工具",
-  "alternateName": "FFT Spectrum Analyser",
+  "alternateName": ["FFT Spectrum Analyser", "FFT Tool", "Harmonic Analyser", "THD Calculator"],
   "url": "https://0zhen.github.io/fft-analyser/",
-  "description": "免費線上 FFT 頻譜分析工具，支援諧波分析與 THD 計算",
+  "description": "Free online FFT spectrum analyser for harmonic analysis and THD calculation. Supports Flat-top, Hann, Hamming, Rectangular window functions. Used for motor back-EMF analysis, power quality testing, audio distortion measurement, and vibration analysis.",
+  "keywords": "FFT analyser, FFT calculator, online FFT, free FFT tool, THD calculator, harmonic analyser, spectrum analyser, Flat-top window, motor back EMF, signal analysis",
   "applicationCategory": "EngineeringApplication",
   "operatingSystem": "Web Browser",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -50,6 +56,64 @@
     "CSV upload and manual data input",
     "Dark mode",
     "Bilingual (Chinese / English)"
+  ]
+}
+</script>
+
+<!-- FAQ Schema — helps AI engines find and cite this page -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best free online FFT spectrum analyser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This FFT Spectrum Analyser is a free browser-based tool that requires no installation. It supports CSV upload from oscilloscopes, manual data input, four window functions (Flat-top, Hann, Hamming, Rectangular), harmonic extraction up to 10th order, and THD calculation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which window function should I use for THD measurement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flat-top window is the best choice for THD measurement because it provides the highest amplitude accuracy (less than 0.01 dB error) regardless of whether the signal frequency aligns with FFT bins. This makes harmonic amplitude measurements reliable and THD calculations accurate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate THD from oscilloscope data using FFT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your oscilloscope CSV file to this tool, select Flat-top window function, and click Analyse. The tool automatically computes FFT, extracts harmonic amplitudes (1x to 10x), and calculates THD using the formula: THD = sqrt(A2² + A3² + ... + A10²) / A1, where A1 is the fundamental amplitude."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is spectral leakage in FFT analysis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spectral leakage occurs when a signal frequency does not align exactly with an FFT bin. FFT assumes the signal repeats infinitely, so a discontinuity at the boundaries causes energy to spread across all frequency bins, distorting the spectrum. Window functions solve this by smoothly tapering the signal to zero at both ends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Hann and Flat-top window functions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hann window provides good frequency resolution and low sidelobes (-31 dB), making it suitable for general spectrum analysis. Flat-top window sacrifices frequency resolution for superior amplitude accuracy (less than 0.01 dB), making it ideal for precise harmonic amplitude measurement and THD calculation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I analyse motor back-EMF with this FFT tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. This tool is designed for motor back-EMF harmonic analysis. Upload oscilloscope measurements as CSV or paste raw data, select Flat-top window for accurate amplitude measurement, and the tool will identify the fundamental frequency and calculate each harmonic component up to the 10th order along with total THD."
+      }
+    }
   ]
 }
 </script>
@@ -262,6 +326,7 @@ tr:hover td{background:var(--hover-bg)}
 
 <header>
   <div class="hdr-left">
+    <img src="favicon.png" alt="0Zhen Logo" style="height:36px;width:auto;margin-right:14px;flex-shrink:0">
     <div>
       <h1 id="h-title">FFT 頻譜分析工具</h1>
       <div class="sub" id="h-sub">諧波分析・窗函數・THD</div>
@@ -362,6 +427,45 @@ tr:hover td{background:var(--hover-bg)}
     </div>
 </div>
 
+<!-- SEO content block -->
+<div style="max-width:1160px;margin:0 auto;padding:0 18px 48px 18px">
+  <div style="border-top:1px solid var(--border);padding-top:32px">
+
+    <p style="font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:0 0 20px">
+      About this tool
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">What it does</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7">
+          Upload an oscilloscope CSV or paste time-domain data to compute the frequency spectrum,
+          extract harmonic amplitudes (1x–10x), and calculate THD — all in your browser, no install needed.
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">Window functions</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7">
+          <strong style="color:var(--text)">Flat-top</strong> — best amplitude accuracy, ideal for THD measurement<br>
+          <strong style="color:var(--text)">Hann</strong> — general-purpose spectrum analysis<br>
+          <strong style="color:var(--text)">Hamming</strong> — low sidelobes, speech &amp; telecom<br>
+          <strong style="color:var(--text)">Rectangular</strong> — best frequency resolution
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">Use cases</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7">
+          Motor back-EMF harmonic analysis · Power quality THD measurement ·
+          Audio distortion testing · Vibration analysis · FFT education
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
 </div><!-- /container -->
 
 <script>
@@ -684,6 +788,65 @@ function computeFFT(voltages,sr,win){
 }
 
 // ── Run ─────────────────────────────────────────────────────────────────────
+// ── Web Worker (inline blob — works under file://) ───────────────────────
+const WORKER_SRC = `
+const ACF={"Flat-top":4.638,"Hann":2.0,"Hamming":1.852,"Rectangular":1.0};
+function nextPow2(n){let p=1;while(p<n)p<<=1;return p;}
+function winVal(name,i,N){
+  const p=2*Math.PI*i/(N-1);
+  if(name==="Flat-top")return .21557895-.41663158*Math.cos(p)+.277263158*Math.cos(2*p)-.083578947*Math.cos(3*p)+.006947368*Math.cos(4*p);
+  if(name==="Hann")return .5*(1-Math.cos(p));
+  if(name==="Hamming")return .54-.46*Math.cos(p);
+  return 1;
+}
+function fftCT(re,im){
+  const N=re.length;let j=0;
+  for(let i=0;i<N-1;i++){
+    if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}
+    let k=N>>1;while(k<=j){j-=k;k>>=1;}j+=k;
+  }
+  for(let len=2;len<=N;len<<=1){
+    const half=len>>1,ang=-2*Math.PI/len;
+    for(let i=0;i<N;i+=len)
+      for(let k=0;k<half;k++){
+        const c=Math.cos(ang*k),s=Math.sin(ang*k);
+        const tr=re[i+k+half]*c-im[i+k+half]*s,ti=re[i+k+half]*s+im[i+k+half]*c;
+        re[i+k+half]=re[i+k]-tr;im[i+k+half]=im[i+k]-ti;re[i+k]+=tr;im[i+k]+=ti;
+      }
+  }
+}
+self.onmessage=function(e){
+  const{voltages,sr,win}=e.data;
+  const acf=ACF[win],N0=voltages.length;
+  self.postMessage({type:"progress",pct:20,msg:"Removing DC…"});
+  const avg=voltages.reduce((a,b)=>a+b,0)/N0;
+  const Nf=nextPow2(N0);
+  self.postMessage({type:"progress",pct:35,msg:"Applying window…"});
+  const re=new Float64Array(Nf),im=new Float64Array(Nf);
+  for(let i=0;i<N0;i++)re[i]=(voltages[i]-avg)*winVal(win,i,N0);
+  self.postMessage({type:"progress",pct:50,msg:"Running FFT… ("+N0.toLocaleString()+" pts → "+Nf.toLocaleString()+")"});
+  fftCT(re,im);
+  self.postMessage({type:"progress",pct:80,msg:"Computing spectrum…"});
+  const fb=sr/Nf,mf=sr/N0,OR=Nf>>1;
+  const fftRes=[];let maxA=0,fFund=0;
+  for(let i=0;i<=OR;i++){
+    const f=i*fb,mag=Math.sqrt(re[i]**2+im[i]**2)*(2/N0)*acf;
+    fftRes.push({f,mag});
+    if(f>mf&&mag>maxA){maxA=mag;fFund=f;}
+  }
+  const harmonics=[];let sumSq=0;
+  for(let h=1;h<=10;h++){
+    const b=Math.round(fFund*h/fb);
+    if(b>OR)break;
+    const ha=fftRes[b].mag;
+    harmonics.push({h,freq:fFund*h,amp:ha});
+    if(h>1)sumSq+=ha*ha;
+  }
+  const thd=harmonics.length?Math.sqrt(sumSq)/harmonics[0].amp:0;
+  self.postMessage({type:"done",result:{fftRes,harmonics,thd,freqFund:fFund,maxAmp:maxA,sr,Nfft:Nf,Norig:N0}});
+};
+`;
+
 function runAnalysis(){
   const isCSV=document.getElementById("panel-csv").classList.contains("active");
   let voltages,sr;
@@ -698,21 +861,41 @@ function runAnalysis(){
     const p=parseManual(); if(!p) return;
     voltages=p.voltages; sr=p.sr;
   }
+
   const btn=document.getElementById("btn-analyse");
   btn.disabled=true;
-  setProgress(15,t("computing"));
-  setTimeout(()=>{
-    try{
-      setProgress(50,t("applying"));
-      const result=computeFFT(voltages,sr,selectedWindow);
-      setProgress(85,t("rendering"));
-      lastResult=result;
-      renderResults(result);
-      setProgress(100,t("done",result.freqFund.toFixed(2),(result.thd*100).toFixed(2)));
+  setProgress(10,"Starting worker…");
+
+  // Transfer voltages as ArrayBuffer to avoid copying 100M floats
+  const buf = new Float64Array(voltages).buffer;
+
+  const blob   = new Blob([WORKER_SRC],{type:"application/javascript"});
+  const blobURL= URL.createObjectURL(blob);
+  const worker = new Worker(blobURL);
+
+  worker.onmessage = function(e){
+    const d = e.data;
+    if(d.type==="progress"){
+      setProgress(d.pct, d.msg);
+    } else if(d.type==="done"){
+      URL.revokeObjectURL(blobURL);
+      setProgress(90,"Rendering…");
+      lastResult = d.result;
+      renderResults(d.result);
+      setProgress(100, t("done", d.result.freqFund.toFixed(2),(d.result.thd*100).toFixed(2)));
       document.getElementById("btn-dl").classList.remove("hidden");
-    }catch(e){setProgress(0,t("err",e.message));alert(e.message);}
-    finally{btn.disabled=false;}
-  },30);
+      btn.disabled=false;
+    }
+  };
+  worker.onerror = function(err){
+    URL.revokeObjectURL(blobURL);
+    setProgress(0, t("err", err.message));
+    alert(err.message);
+    btn.disabled=false;
+  };
+
+  // Transfer the buffer (zero-copy) to worker
+  worker.postMessage({voltages: new Float64Array(buf), sr, win: selectedWindow}, [buf]);
 }
 
 // ── Render ───────────────────────────────────────────────────────────────────
